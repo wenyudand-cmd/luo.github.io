@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>洛的作品集 | Video & Creative Works</title>
+  <meta name="description" content="洛的视频作品、剪辑、动画、摄影等创意集锦">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #e0e0e0;
+      --accent: #c026d3;
+      --card: #1a1a1a;
+      --border: #333;
+    }
+    * {
+      margin:0; padding:0; box-sizing:border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 4rem 1rem 2rem;
+      text-align: center;
+      background: linear-gradient(to bottom, #000, transparent);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #ff6ec7, #7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tagline {
+      font-size: 1.3rem;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin: 3rem 0;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(192,38,211,0.15);
+    }
+    .thumb {
+      aspect-ratio: 16/9;
+      background: #000;
+      position: relative;
+    }
+    .thumb video, .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .play-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+      opacity: 0.7;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .card:hover .play-icon { opacity: 1; }
+    .info {
+      padding: 1.2rem;
+    }
+    .title {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+    .category {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    /* Modal */
+    #modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1rem;
+    }
+    .modal-content {
+      max-width: 96vw;
+      max-height: 96vh;
+      width: 100%;
+      position: relative;
+    }
+    .modal-video {
+      width: 100%;
+      height: auto;
+      max-height: 85vh;
+      border-radius: 12px;
+    }
+    .close {
+      position: absolute;
+      top: -2.5rem;
+      right: 0;
+      font-size: 2.5rem;
+      cursor: pointer;
+      color: white;
+      opacity: 0.8;
+    }
+    .close:hover { opacity: 1; }
+    /* about & contact */
+    section {
+      margin: 6rem 0;
+      text-align: center;
+    }
+    .about p {
+      max-width: 700px;
+      margin: 1.5rem auto;
+      font-size: 1.15rem;
+      opacity: 0.9;
+    }
+    .social a {
+      color: var(--accent);
+      margin: 0 1.2rem;
+      font-size: 1.6rem;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      border-top: 1px solid var(--border);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      header { padding: 3rem 1rem 1.5rem; }
+      h1 { font-size: 3.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>洛</h1>
+  <div class="tagline">视频 · 剪辑 · 影像 · 实验</div>
+</header>
+
+<div class="container">
+
+  <div class="grid" id="works-grid">
+    <!-- 示例作品1：直接放视频文件（建议压缩到<50MB） -->
+    <div class="card" data-video="https://example.com/your-video1.mp4" data-title="城市夜游 | 2025">
+      <div class="thumb">
+        <video muted loop playsinline poster="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800">
+          <source src="https://example.com/your-video1-poster.mp4#t=5" type="video/mp4">
+        </video>
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="info">
+        <div class="title">城市夜游 | 2025</div>
+        <div class="category">实验短片 · 色彩调光</div>
+      </div>
+    </div>
+
+    <!-- 示例作品2：用YouTube/Vimeo嵌入（无上传大小限制） -->
+    <div class="card" data-embed="https://www.youtube.com/embed/dQw4w9WgXcQ" data-title="音乐MV剪辑 demo">
+      <div class="thumb">
+        <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="poster">
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="info">
+        <div class="title">音乐MV剪辑 demo</div>
+        <div class="category">MV · 节奏剪辑</div>
+      </div>
+    </div>
+
+    <!-- 再加几张你自己的作品，格式相同 -->
+    <!-- <div class="card" data-video="你的mp4链接或相对路径" data-title="作品名"> ... </div> -->
+
+  </div>
+
+  <section class="about">
+    <h2 style="font-size:2.2rem; margin-bottom:1.5rem;">关于我</h2>
+    <p>洛，居住在洛杉矶。专注于影像叙事、实验剪辑与视觉实验。</p>
+    <p>合作、委托、交流请通过下方方式联系～</p>
+  </section>
+
+  <section class="social">
+    <h2 style="font-size:1.8rem; margin-bottom:1.5rem;">联系方式</h2>
+    <a href="mailto:hi@yourdomain.com">Email</a>
+    <a href="https://twitter.com/yourhandle" target="_blank">X / Twitter</a>
+    <a href="https://www.instagram.com/yourhandle" target="_blank">Instagram</a>
+    <a href="https://vimeo.com/yourid" target="_blank">Vimeo</a>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 洛 | Built with passion
+</footer>
+
+<!-- Modal -->
+<div id="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <video id="modal-video" class="modal-video" controls autoplay></video>
+    <iframe id="modal-iframe" class="modal-video" frameborder="0" allowfullscreen style="display:none;"></iframe>
+  </div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const modal = document.getElementById('modal');
+  const modalVideo = document.getElementById('modal-video');
+  const modalIframe = document.getElementById('modal-iframe');
+  const closeBtn = document.querySelector('.close');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const videoSrc = card.dataset.video;
+      const embedSrc = card.dataset.embed;
+      const title = card.dataset.title;
+
+      if (videoSrc) {
+        modalVideo.src = videoSrc;
+        modalVideo.style.display = 'block';
+        modalIframe.style.display = 'none';
+        modalVideo.play().catch(()=>{});
+      } else if (embedSrc) {
+        modalIframe.src = embedSrc + '?autoplay=1';
+        modalIframe.style.display = 'block';
+        modalVideo.style.display = 'none';
+      }
+
+      modal.style.display = 'flex';
+    });
+  });
+
+  closeBtn.onclick = () => {
+    modal.style.display = 'none';
+    modalVideo.pause();
+    modalVideo.src = '';
+    modalIframe.src = '';
+  };
+
+  modal.onclick = e => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      modalVideo.pause();
+      modalVideo.src = '';
+      modalIframe.src = '';
+    }
+  };
+</script>
+</body>
+</html>
